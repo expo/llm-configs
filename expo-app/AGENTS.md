@@ -21,7 +21,9 @@ npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+`npx @expo/agent-cli` runs these tools for agents and reports each result with an exit code and `--json`. Start with `npx @expo/agent-cli status`: it says what the project is and what to run next. `npx @expo/agent-cli help workflow` lists the commands.
+
+Run lint and typecheck before declaring any task done. If the change affects the running app, also run `npx @expo/agent-cli smoke --ios` or `--android`. It starts the dev server, boots a simulator or emulator, and reports runtime errors.
 
 ## Navigation & Routing
 
