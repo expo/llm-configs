@@ -23,6 +23,17 @@ npx expo install --fix      # fix incompatible package versions
 
 Run lint and typecheck before declaring any task done.
 
+## Expo agent CLI
+
+Use `npx @expo/agent-cli` (`bunx @expo/agent-cli` in Bun projects) to run the app on a simulator or emulator and to check it. Run `npx @expo/agent-cli help workflow` for the full command loop.
+
+```bash
+npx @expo/agent-cli status              # what this project is, and what to run next
+npx @expo/agent-cli dev --ios --detach  # start the dev server and open the app
+npx @expo/agent-cli runtime:errors      # read errors from the running app
+npx @expo/agent-cli smoke --ios         # check the app before declaring a task done
+```
+
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
