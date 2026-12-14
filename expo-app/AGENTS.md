@@ -5,13 +5,14 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
 
 1. Read the major version of the `expo` package in `package.json`.
-2. Get the docs for that version as local Markdown files. `npx @expo/agent-cli docs:sync` downloads them and prints the directories to grep. `npx @expo/agent-cli docs:search <query>` returns the best pages with a file and a line. A docs link `https://docs.expo.dev/<path>.md` is the file `<path>.md` in those directories.
-3. If the local docs are unavailable, fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
+2. Get the docs for that version as local Markdown files. `npx @expo/agent-cli docs:sync` downloads them and prints the directories to grep. `npx @expo/agent-cli docs:search <query>` returns the best pages with a file and a line.3. If the local docs are unavailable, fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
 4. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
 
 ## Commands
 
 Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present). Run `npx @expo/agent-cli help workflow` for the full command loop.
+
+If you have no Expo skills, ask the user to run `npx @expo/agent-cli agents:setup` once, then start a new session.
 
 ```bash
 npx @expo/agent-cli status              # what this project is, and what to run next
