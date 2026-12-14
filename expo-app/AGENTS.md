@@ -13,18 +13,16 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present). Run `npx @expo/agent-cli help workflow` for the full command loop.
 
-If you have no Expo skills, ask the user to run `npx @expo/agent-cli agents:setup` once, then start a new session.
-
 ```bash
-npx @expo/agent-cli status              # what this project is, and what to run next
-npx @expo/agent-cli install <package>   # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx @expo/agent-cli install --fix       # fix incompatible package versions
-npx @expo/agent-cli dev --ios --detach  # start the dev server and open the app
-npx @expo/agent-cli runtime:errors      # read errors from the running app
-npx @expo/agent-cli lint                # lint
-npx @expo/agent-cli typecheck           # typecheck
-npx @expo/agent-cli doctor              # diagnose dependency and config issues
-npx @expo/agent-cli smoke --ios         # check the app before declaring a task done
+npx @expo/agent-cli status                        # what this project is, and what to run next
+npx @expo/agent-cli install <package>             # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
+npx @expo/agent-cli install --fix                 # fix incompatible package versions
+npx @expo/agent-cli dev --ios|--android --detach  # start the dev server and open the app
+npx @expo/agent-cli runtime:errors                # read errors from the running app
+npx @expo/agent-cli lint                          # lint
+npx @expo/agent-cli typecheck                     # typecheck
+npx @expo/agent-cli doctor                        # diagnose dependency and config issues
+npx @expo/agent-cli smoke --ios|--android         # check the app before declaring a task done
 ```
 
 Run lint and typecheck before declaring any task done.
