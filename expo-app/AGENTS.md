@@ -57,12 +57,12 @@ New to this CLI? Run `npx @expo/agent-cli help workflow`: the commands in order,
 - `npx @expo/agent-cli runtime:type <text> --testID <id>` — type into an input
 - `npx @expo/agent-cli skills:list` — the agent skills the installed packages ship
 - `npx @expo/agent-cli new <dir>` / `npx @expo/agent-cli deploy` — create a project headlessly / deploy web and native
-- `npx @expo/agent-cli smoke --<platform>` — the whole gate in one command: the dev server bundles, the app is up, and nothing threw. The platform flag (--ios, --android) is required
+- `npx @expo/agent-cli smoke --<platform>` — the whole gate in one command: the dev server bundles, the app is up, and nothing threw. It also saves a screenshot of the app and prints its path; open it to check what the screen shows. The platform flag (--ios, --android) is required
 
 ## Expo docs
 
 The full Expo docs for this project’s SDK can be local Markdown files.
-- `npx @expo/agent-cli docs:sync` downloads them and prints two directories: all docs, and this SDK’s API reference. Grep those directories.
+- `npx @expo/agent-cli docs:sync` downloads them and prints two directories: the docs root, with the guides that do not depend on the SDK version, and this SDK’s API reference. Grep those directories. The docs root also holds the API references of other synced SDKs under `versions/`; skip those.
 - `npx @expo/agent-cli docs:search <query>` returns ranked pages with file paths and line numbers.
 Links in the docs point to `https://docs.expo.dev/<path>.md`. To read one locally, open `<path>.md` in the docs directory that `docs:sync` printed.
 Prefer the local docs over web fetches of docs.expo.dev.
