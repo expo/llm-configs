@@ -11,29 +11,21 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
-
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
-```
-
-Run lint and typecheck before declaring any task done.
-
-## Expo agent CLI
-
-Use `npx @expo/agent-cli` (`bunx @expo/agent-cli` in Bun projects) to run the app on a simulator or emulator and to check it. Run `npx @expo/agent-cli help workflow` for the full command loop.
+Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present). Run `npx @expo/agent-cli help workflow` for the full command loop.
 
 ```bash
 npx @expo/agent-cli status              # what this project is, and what to run next
+npx @expo/agent-cli install <package>   # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
+npx @expo/agent-cli install --fix       # fix incompatible package versions
 npx @expo/agent-cli dev --ios --detach  # start the dev server and open the app
 npx @expo/agent-cli runtime:errors      # read errors from the running app
+npx @expo/agent-cli lint                # lint
+npx @expo/agent-cli typecheck           # typecheck
+npx @expo/agent-cli doctor              # diagnose dependency and config issues
 npx @expo/agent-cli smoke --ios         # check the app before declaring a task done
 ```
+
+Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
@@ -49,5 +41,5 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx @expo/agent-cli run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
