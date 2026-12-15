@@ -33,31 +33,16 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Commands
 
-For the operations listed below, use `@expo/agent-cli` in place of the equivalent commands elsewhere in this file or in loaded skills. Package installation still uses Expo’s SDK-compatible version resolution. Use `bunx` instead of `npx` when `bun.lock` is present.
+For the operations listed below, use `@expo/agent-cli` in place of the equivalent commands elsewhere in this file or in loaded skills. Use `bunx` instead of `npx` when `bun.lock` is present.
 
-Most commands take `--json` for a machine-readable report.
+- `npx @expo/agent-cli status` — where the project is right now, and what to run next
+- `npx @expo/agent-cli install <pkg>` — install a package at the version this SDK wants, and report what it changes natively. `install --fix` repairs incompatible versions.
+- `npx @expo/agent-cli dev --ios` or `npx @expo/agent-cli dev --android` (or `--web`) — get the app onto a device: it prints the plan, then runs it, and builds only when the project needs a build. Add `--plan` to print the steps without running them.
+- If Metro is running when you add a platform-specific file (such as `*.web.ts`) or add, edit, or remove Metro config, run `npx @expo/agent-cli dev:stop` and repeat the original dev or start command before checking the app.
+- `npx @expo/agent-cli smoke --ios` or `npx @expo/agent-cli smoke --android` — the gate before you are done: the dev server bundles, the app is up, and nothing threw. It also saves a screenshot of the app and prints its path; open it to check what the screen shows.
+- `npx @expo/agent-cli docs:search <query>` — the Expo docs for this project’s SDK. See "Expo docs" below.
 
-New to this CLI? Run `npx @expo/agent-cli help workflow`: the commands in order, the exit codes, and the `--json` contract.
-
-- `npx @expo/agent-cli status` — where the project is right now, and what would happen next: which sources changed since the last build, whether an update can ship over the air, and whether EAS already has a build for this fingerprint
-- `npx @expo/agent-cli status --json` — the same report as one object, with the raw project probe under `probe`
-- `npx @expo/agent-cli status --assert js-only` — a gate on what a change costs: exit 20 when it costs more than the class named, 22 when nothing could be measured, 0 otherwise
-- `npx @expo/agent-cli dev --<platform>` — get the app onto that platform's device: it prints the plan, then runs it. The platform flag (--ios, --android, --web) is required; add --plan to print the steps without running them
-- `npx @expo/agent-cli start` — `expo start` and nothing else: a dev server no planning may touch
-- `npx @expo/agent-cli install <pkg>` — install a package and report what it changes natively
-- `npx @expo/agent-cli install --fix` — fix incompatible package versions using Expo's SDK-compatible version resolution
-- `npx @expo/agent-cli lint` — run the project's Expo lint command
-- `npx @expo/agent-cli doctor` — diagnose dependency and configuration issues with expo-doctor
-- `npx @expo/agent-cli typecheck` — run the TypeScript compiler of this project as a gate: exit 20 with the diagnostics, exit 0 when there are none. A bundle that builds and an app that does not throw do not cover this.
-- `npx @expo/agent-cli runtime:eval <js>` — evaluate JavaScript in the running app
-- `npx @expo/agent-cli runtime:errors` — collect the runtime errors of the running app
-- `npx @expo/agent-cli navigate <route>` — open a route as a deep link on a device
-- `npx @expo/agent-cli runtime:tree` — what is on the screen of the running app, by testID
-- `npx @expo/agent-cli runtime:tap <testID>` — tap an element; `--verify` reports what changed
-- `npx @expo/agent-cli runtime:type <text> --testID <id>` — type into an input
-- `npx @expo/agent-cli skills:list` — the agent skills the installed packages ship
-- `npx @expo/agent-cli new <dir>` / `npx @expo/agent-cli deploy` — create a project headlessly / deploy web and native
-- `npx @expo/agent-cli smoke --<platform>` — the whole gate in one command: the dev server bundles, the app is up, and nothing threw. It also saves a screenshot of the app and prints its path; open it to check what the screen shows. The platform flag (--ios, --android) is required
+For everything else, run `npx @expo/agent-cli help workflow`: the other commands in order, the exit codes, and the `--json` contract. `npx @expo/agent-cli help <command>` gives the options and examples of one command.
 
 ## Expo docs
 
@@ -91,11 +76,7 @@ Send feedback to the Expo team with `npx @expo/agent-cli feedback` when an Expo 
 - a skill or doc was wrong, unclear, or did not have what you needed
 - you had to guess or use a workaround
 
-Example: `npx @expo/agent-cli feedback -c agent-cli -s "npx @expo/agent-cli status" -m "Goal: <what you were doing>. Ran: <the full command with its arguments>. Got: <the error code and the error lines that matter>. Expected: <what should have happened>. Next: <what you did instead, or that you are blocked>."`
-
-Write the message so that someone who was not in the session can act on it: the goal, the exact command, what happened, and what you expected. The command adds versions, the agent, and project details on its own.
-
-Categories: skills, expo-cli, eas-cli, agent-cli, mcp, docs, evals, simulator, unknown. `npx @expo/agent-cli feedback --help` names the subject of each category. The message needs 40–5,000 characters. Do not put secrets or personal data in it.
+Write the message so that someone who was not in the session can act on it: the goal, the exact command, what happened, and what you expected. `npx @expo/agent-cli feedback --help` gives the categories, the length limit, and examples. Do not put secrets or personal data in it.
 
 A command can end with a `Feedback` line that offers this command. It is an offer, not a required step.
 
