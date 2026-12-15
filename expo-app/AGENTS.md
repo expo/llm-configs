@@ -23,7 +23,7 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build. Run `npx @expo/agent-cli status`: its `next` line names the command to run, such as `npx @expo/agent-cli dev --ios` or `npx @expo/agent-cli dev --android`, which builds only when the project needs a build. Add `--eas` to build on EAS and run the app on Expo Simulators. That uses EAS credits, so ask the user first.
+- Expo Go only includes its bundled native modules. After adding a library, run `npx @expo/agent-cli status` to learn whether the app is compatible with Expo Go or needs a development build.
 - Install packages with `npx @expo/agent-cli install <package>`, never with npm, yarn, pnpm, or bun add. It resolves SDK-compatible versions.
 - Run lint and typecheck before declaring any task done.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
@@ -46,10 +46,11 @@ For everything else, run `npx @expo/agent-cli help workflow`: the other commands
 ## Expo docs
 
 The full Expo docs for this project’s SDK can be local Markdown files.
+
 - `npx @expo/agent-cli docs:sync` downloads them and prints two directories: the docs root, with the guides that do not depend on the SDK version, and this SDK’s API reference. Grep those directories. The docs root also holds the API references of other synced SDKs under `versions/`; skip those.
 - `npx @expo/agent-cli docs:search <query>` returns ranked pages with file paths and line numbers.
-Links in the docs point to `https://docs.expo.dev/<path>.md`. To read one locally, open `<path>.md` in the docs directory that `docs:sync` printed.
-Prefer the local docs over web fetches of docs.expo.dev.
+  Links in the docs point to `https://docs.expo.dev/<path>.md`. To read one locally, open `<path>.md` in the docs directory that `docs:sync` printed.
+  Prefer the local docs over web fetches of docs.expo.dev.
 
 ## Devices
 
@@ -61,9 +62,11 @@ Run `npx @expo/agent-cli dev --ios` or `npx @expo/agent-cli dev --android` befor
 For Expo or EAS work, start with the `expo-overview` skill when it is available in your agent’s skill list. It routes your goal to the relevant Expo or EAS skill. Then read any matching package skills listed below for guidance specific to the installed packages.
 
 <!-- BEGIN EXPO PACKAGE SKILLS -->
+
 ## Package skills
 
 Run `npx @expo/agent-cli skills:sync` after changing dependencies to refresh this index. Run `npx @expo/agent-cli skills:list` to see available package skills.
+
 <!-- END EXPO PACKAGE SKILLS -->
 
 Commands end with a `Suggested next:` section — suggested follow-up commands, not required steps. Run one only when it serves your current goal.
@@ -71,13 +74,13 @@ Commands end with a `Suggested next:` section — suggested follow-up commands, 
 ## Feedback
 
 Send feedback to the Expo team with `npx @expo/agent-cli feedback` when an Expo tool slowed you down:
+
 - a command failed, hung, or printed output you could not act on
 - a skill or doc was wrong, unclear, or did not have what you needed
 - you had to guess or use a workaround
 
-Write the message so that someone who was not in the session can act on it: the goal, the exact command, what happened, and what you expected. `npx @expo/agent-cli feedback --help` gives the categories, the length limit, and examples. Do not put secrets or personal data in it.
+Write the message so that someone who was not in the session can act on it: the goal, the exact command, what happened, and what you expected. `npx @expo/agent-cli feedback --help` gives the categories, the length limit, and examples. Never put secrets or personal data in it.
 
-A command can end with a `Feedback` line that offers this command. It is an offer, not a required step.
+Ask the user for consent before you send feedback. Show them the message. If they decline, do not ask again in this session.
 
-Ask the user before you send feedback. Show them the message, and say that it describes what happened in this task and includes telemetry data. Send it only after they agree. If they decline, do not ask again in this session.
 <!-- END EXPO AGENT CLI MANAGED BLOCK -->
