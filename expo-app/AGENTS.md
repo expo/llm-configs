@@ -23,7 +23,7 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build. `npx @expo/agent-cli dev --ios` or `npx @expo/agent-cli dev --android` builds one when the project needs it. You can also run `eas build --profile development`.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build. Run `npx @expo/agent-cli status`: its `next` line names the command to run, such as `npx @expo/agent-cli dev --ios` or `npx @expo/agent-cli dev --android`, which builds only when the project needs a build. Add `--eas` to build on EAS and run the app on Expo Simulators. That uses EAS credits, so ask the user first.
 - Install packages with `npx @expo/agent-cli install <package>`, never with npm, yarn, pnpm, or bun add. It resolves SDK-compatible versions.
 - Run lint and typecheck before declaring any task done.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
