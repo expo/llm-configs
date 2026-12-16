@@ -4,10 +4,9 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
 
-1. Read the major version of the `expo` package in `package.json`.
-2. Search the local docs for that version. See "Expo docs" below.
-3. If the local docs are unavailable, fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-4. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+1. Run `npx @expo/agent-cli docs:search <query>`. It detects the project's SDK and downloads missing docs automatically.
+2. If the CLI can't find docs for this SDK, use the major version of `expo` in `package.json` to fetch `https://docs.expo.dev/versions/v<major>.0.0/`.
+3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
 
 ## Navigation & Routing
 
