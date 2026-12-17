@@ -2,7 +2,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 ## Expo has changed — do not trust your training data
 
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
+Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo SDK, Expo Services, or React Native API:
 
 1. Run `npx @expo/agent-cli docs:search <query>`. It detects the project's SDK and downloads missing docs automatically.
 2. If the CLI can't find docs for this SDK, use the major version of `expo` in `package.json` to fetch `https://docs.expo.dev/versions/v<major>.0.0/`.
@@ -14,9 +14,13 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
-## Building with EAS
+## Expo Services
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+- Use Expo Build (`eas build`) to build and sign the app in the cloud without local Xcode or Android Studio.
+- Use Expo Submit (`eas submit`) to submit builds to the app stores.
+- Use Expo Update (`eas update`) to ship over-the-air updates.
+
+Run EAS CLI as `bunx eas-cli <command>` in Bun projects or `npx eas-cli@latest <command>` otherwise. Use that form wherever the docs show `eas <command>`.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
@@ -58,7 +62,7 @@ Run `npx @expo/agent-cli dev --ios` (or `--android`) before `navigate`, `runtime
 
 ## Expo skills
 
-For Expo or EAS work, start with the `expo-overview` skill when it is available in your agent’s skill list. It routes your goal to the relevant Expo or EAS skill. If it is not available, ask the user whether to run `npx @expo/agent-cli agents:setup`, which installs the Expo skills. Then read any matching package skills listed below for guidance specific to the installed packages.
+For work on Expo apps or Expo Services, start with the `expo-overview` skill when it is available in your agent’s skill list. It points you to the relevant skill. If it is not available, ask the user whether to run `npx @expo/agent-cli agents:setup`, which installs the Expo skills. Then read any matching package skills listed below for guidance specific to the installed packages.
 
 <!-- BEGIN EXPO PACKAGE SKILLS -->
 
