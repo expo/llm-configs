@@ -39,7 +39,7 @@ npx expo prebuild               # Generate native projects
 npx expo run:ios                # Build and run on iOS device
 npx expo run:android            # Build and run on Android device
 npx expo doctor                 # Check project health and dependencies
-npm expo lint                   # Run ESLint
+npx expo lint                   # Run ESLint
 ```
 
 ### Production
@@ -90,8 +90,8 @@ Developers can configure the Expo MCP server with the following doc: https://doc
 
 - **Component Testing**: Add `testID` props to components for automation
 - **Visual Testing**: Use MCP `automation_take_screenshot` to verify UI appearance
-- **Interaction Testing**: Use MCP `automation_tap_by_testid` to simulate user interactions
-- **View Verification**: Use MCP `automation_find_view_by_testid` to validate component rendering
+- **Interaction Testing**: Use MCP `automation_tap` to simulate user interactions
+- **View Verification**: Use MCP `automation_find_view` to validate component rendering
 
 ## Troubleshooting
 
