@@ -4,7 +4,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 
 Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo SDK, Expo Services, or React Native API:
 
-1. Run `npx @expo/agent-cli docs:search <query>`. It detects the project's SDK and downloads missing docs automatically.
+1. Run `npx @expo/agent-cli docs:search <query>`.
 2. If the CLI can't find docs for this SDK, use the major version of `expo` in `package.json` to fetch `https://docs.expo.dev/versions/v<major>.0.0/`.
 3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
 
@@ -48,12 +48,10 @@ For everything else, run `npx @expo/agent-cli help workflow`: the other commands
 
 ## Expo docs
 
-The full Expo docs for this project’s SDK can be local Markdown files.
+- `npx @expo/agent-cli docs:search <query>` detects the project’s SDK, downloads missing docs, and returns ranked matches with local file paths and line numbers.
+- `npx @expo/agent-cli docs:sync` downloads or refreshes the docs without a search.
 
-- `npx @expo/agent-cli docs:sync` downloads them and prints two directories: the docs root, with the guides that do not depend on the SDK version, and this SDK’s API reference. The docs root also holds the API references of other synced SDKs under `versions/`; skip those.
-- `npx @expo/agent-cli docs:search <query>` returns ranked pages with file paths and line numbers.
-  Links in the docs point to `https://docs.expo.dev/<path>.md`. To read one locally, open `<path>.md` in the docs directory that `docs:sync` printed.
-  Prefer the local docs over web fetches of docs.expo.dev.
+Both commands print the docs root and the selected SDK’s API reference directory. Skip other SDKs under `versions/`. Prefer local files over web requests. For `https://docs.expo.dev/<path>.md`, open `<path>.md` under the docs root.
 
 ## Devices
 
