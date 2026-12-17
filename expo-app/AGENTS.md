@@ -60,7 +60,7 @@ Run `npx @expo/agent-cli dev --ios` (or `--android`) before `navigate`, `runtime
 
 ## Expo skills
 
-For work on Expo apps or Expo Services, start with the `expo-overview` skill when it is available in your agent’s skill list. It points you to the relevant skill. If it is not available, ask the user whether to run `npx @expo/agent-cli agents:setup`, which installs the Expo skills. Then read any matching package skills listed below for guidance specific to the installed packages.
+For work on Expo apps or Expo Services, start with the `expo-overview` skill. If unavailable, ask the user whether to run `npx @expo/agent-cli agents:setup` to install Expo skills for their user account. Then read any relevant package skills listed below.
 
 <!-- BEGIN EXPO PACKAGE SKILLS -->
 
