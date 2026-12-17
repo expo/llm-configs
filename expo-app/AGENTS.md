@@ -78,14 +78,8 @@ Commands end with a `Suggested next:` section — suggested follow-up commands, 
 
 ## Feedback
 
-Send feedback to the Expo team with `npx @expo/agent-cli feedback` when an Expo tool slowed you down:
+If an Expo command fails, hangs, or requires a workaround, or an Expo skill or doc gives incorrect or incomplete instructions, offer to send feedback with `npx @expo/agent-cli feedback`. See `--help` for examples.
 
-- a command failed, hung, or printed output you could not act on
-- a skill or doc was wrong, unclear, or did not have what you needed
-- you had to guess or use a workaround
-
-Write the message so that someone who was not in the session can act on it: the goal, the exact command, what happened, and what you expected. `npx @expo/agent-cli feedback --help` gives the categories, the length limit, and examples. Never put secrets or personal data in it.
-
-Ask the user for consent before you send feedback. Show them the message. If they decline, do not ask again in this session.
+Never include secrets or personal data. Show the user the message and get their consent before sending. If they decline, do not ask again this session.
 
 <!-- END EXPO AGENT CLI MANAGED BLOCK -->
