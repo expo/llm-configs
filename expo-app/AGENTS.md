@@ -78,7 +78,7 @@ Commands end with a `Suggested next:` section — suggested follow-up commands, 
 
 ## Feedback
 
-If an Expo command fails, hangs, or requires a workaround, or an Expo skill or doc gives incorrect or incomplete instructions, offer to send feedback with `npx @expo/agent-cli feedback`. See `--help` for examples.
+If an Expo tool, skill, or doc leaves you guessing, forces a workaround, or gives incorrect guidance, offer to send feedback with `npx @expo/agent-cli feedback`.
 
 Never include secrets or personal data. Show the user the message and get their consent before sending. If they decline, do not ask again this session.
 
